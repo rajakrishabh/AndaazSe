@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Andaaz Se — Family recipes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="14" fill="#a64020"/>
+        <path d="M8 23h28m-25 2q2 10 11 10t11-10M16 19c4-4-4-5 0-9m6 9c5-5-4-6 1-12m5 12c4-4-4-5 0-9" stroke="#fff3d9" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      Andaaz Se
+    </div>
+    <span class="badge">Local preview</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Recipes worth<br><em>remembering.</em></h1>
+        <p>Keep the little details that make a family recipe yours, starting with a voice recording.</p>
+      </div>
+      <img src="assets/handi.svg" alt="" width="380" height="250">
+    </section>
+    <section class="card" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading">Choose a recording</h2>
+        <div class="language">
+          <label for="language">Spoken language</label>
+          <select id="language">
+            <option value="hi-IN">Hindi</option>
+            <option value="en-IN">English</option>
+          </select>
+        </div>
+      </div>
+      <div id="drop">
+        <div id="empty">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 18v4m5-10v16m5-20v24m6-28v32m6-25v18m5-14v10m5-7v4"/>
+          </svg>
+          <h3>Drop your audio file here</h3>
+        </div>
+        <div id="selection" hidden>
+          <h3><bdi id="filename"></bdi></h3>
+          <p id="size"></p>
+        </div>
+        <p id="limits">MP3 or WAV · Up to 25 MiB · 3 minutes max</p>
+        <input hidden type="file" id="file" accept=".mp3,.wav">
+        <div class="actions">
+          <button id="choose" type="button" aria-describedby="limits privacy">Choose file</button>
+          <button id="remove" type="button" hidden>Remove</button>
+          <button id="upload" type="button" hidden>Save locally</button>
+        </div>
+        <progress id="progress" max="100" aria-label="Upload progress" hidden></progress>
+        <p id="error" role="alert"></p>
+        <div id="status" role="status"></div>
+      </div>
+      <div id="privacy">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v3"/>
+        </svg>
+        <p><strong>Your file stays on this device.</strong> Save only recordings you have permission to use. Local copies expire after 24 hours by default. This browser session controls deletion. No transcription or AI processing.</p>
+      </div>
+      <section id="saved" hidden>
+        <h3>Saved in this session</h3>
+        <ul id="jobs"></ul>
+      </section>
+      <noscript>Enable JavaScript to select a recording in this preview.</noscript>
+    </section>
+  </main>
+</body>
+</html>

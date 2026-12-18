@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Andaaz Se — API documentation</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/docs.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">Andaaz Se</a><a href="/openapi.json">OpenAPI schema</a></header>
+  <main>
+    <h1>Local API</h1>
+    <section class="card">
+      <h2>GET /api/health</h2>
+      <p>Checks whether the local server responds. Takes no parameters and contacts no external services.</p>
+      <p>Expected response &nbsp; <code>200 {"status":"ok"}</code></p>
+      <div class="actions"><button type="button" id="run">Run health check</button></div>
+      <pre role="status" id="result"></pre>
+    </section>
+    <section class="card">
+      <h2>Local recordings</h2>
+      <p>Use the <a href="/">recording picker</a> for POST /api/uploads. Send one file and language (hi-IN or en-IN) as multipart fields.</p>
+      <p><a href="/api/jobs">GET /api/jobs</a> lists saved recordings for this browser session. GET /api/jobs/{id} returns one job.</p>
+      <p>DELETE /api/jobs/{id} removes the saved copy and its job. Writes require the same origin and X-Andaaz-Request set to 1.</p>
+    </section>
+  </main>
+</body>
+</html>
